@@ -1,37 +1,73 @@
 /* Custom animations and styles for MayasAZ Landing Page */
 
+/* CSS Custom Properties for consistent timing and easing */
+:root {
+    --primary-dark: #14532d;
+    --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-bounce: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --ease-out-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --ease-in-smooth: cubic-bezier(0.55, 0.055, 0.675, 0.19);
+    --transition-fast: 0.2s;
+    --transition-normal: 0.3s;
+    --transition-slow: 0.5s;
+    --transition-slower: 0.8s;
+}
+
 /* Smooth scrolling */
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 80px;
 }
 
-/* Custom animations */
+/* Custom animations with smoother easing */
 @keyframes fadeInUp {
     from {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translate3d(0, 30px, 0);
     }
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translate3d(0, -30px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
     }
 }
 
 @keyframes float {
     0%, 100% {
-        transform: translateY(0px);
+        transform: translate3d(0, 0, 0);
     }
     50% {
-        transform: translateY(-20px);
+        transform: translate3d(0, -20px, 0);
     }
 }
 
 @keyframes floatDelayed {
     0%, 100% {
-        transform: translateY(0px);
+        transform: translate3d(0, 0, 0);
     }
     50% {
-        transform: translateY(-15px);
+        transform: translate3d(0, -15px, 0);
     }
 }
 
@@ -47,65 +83,124 @@ html {
 @keyframes slideInLeft {
     from {
         opacity: 0;
-        transform: translateX(-50px);
+        transform: translate3d(-50px, 0, 0);
     }
     to {
         opacity: 1;
-        transform: translateX(0);
+        transform: translate3d(0, 0, 0);
     }
 }
 
 @keyframes slideInRight {
     from {
         opacity: 0;
-        transform: translateX(50px);
+        transform: translate3d(50px, 0, 0);
     }
     to {
         opacity: 1;
-        transform: translateX(0);
+        transform: translate3d(0, 0, 0);
     }
 }
 
 @keyframes scaleIn {
     from {
         opacity: 0;
-        transform: scale(0.8);
+        transform: translate3d(0, 0, 0) scale(0.8);
     }
     to {
         opacity: 1;
-        transform: scale(1);
+        transform: translate3d(0, 0, 0) scale(1);
     }
 }
 
-/* Animation classes */
+/* Ripple effect for buttons */
+@keyframes ripple {
+    0% {
+        transform: translate3d(-50%, -50%, 0) scale(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translate3d(-50%, -50%, 0) scale(4);
+        opacity: 0;
+    }
+}
+
+/* Modal animations */
+@keyframes modalFadeIn {
+    from {
+        opacity: 0;
+        backdrop-filter: blur(0px);
+    }
+    to {
+        opacity: 1;
+        backdrop-filter: blur(8px);
+    }
+}
+
+@keyframes modalContentSlide {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 50px, 0) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+/* Animation classes with improved easing */
 .animate-fade-in-up {
-    animation: fadeInUp 1s ease-out;
+    animation: fadeInUp var(--transition-slower) var(--ease-out-smooth);
+    will-change: opacity, transform;
+}
+
+.animate-fade-in-down {
+    animation: fadeInDown var(--transition-slower) var(--ease-out-smooth);
+    will-change: opacity, transform;
+}
+
+.animate-fade-in-scale {
+    animation: fadeInScale var(--transition-normal) var(--ease-bounce);
+    will-change: opacity, transform;
 }
 
 .animate-float {
-    animation: float 6s ease-in-out infinite;
+    animation: float 6s var(--ease-smooth) infinite;
+    will-change: transform;
 }
 
 .animate-float-delayed {
-    animation: floatDelayed 8s ease-in-out infinite;
+    animation: floatDelayed 8s var(--ease-smooth) infinite;
     animation-delay: 2s;
+    will-change: transform;
 }
 
 .animate-pulse-slow {
-    animation: pulse 3s ease-in-out infinite;
+    animation: pulse 3s var(--ease-smooth) infinite;
 }
 
 .animate-slide-in-left {
-    animation: slideInLeft 0.8s ease-out;
+    animation: slideInLeft var(--transition-slower) var(--ease-out-smooth);
+    will-change: opacity, transform;
 }
 
 .animate-slide-in-right {
-    animation: slideInRight 0.8s ease-out;
+    animation: slideInRight var(--transition-slower) var(--ease-out-smooth);
+    will-change: opacity, transform;
 }
 
 .animate-scale-in {
-    animation: scaleIn 0.6s ease-out;
+    animation: scaleIn var(--transition-normal) var(--ease-bounce);
+    will-change: opacity, transform;
 }
+
+/* Staggered animation delays */
+.animate-stagger-1 { animation-delay: 0.1s; }
+.animate-stagger-2 { animation-delay: 0.2s; }
+.animate-stagger-3 { animation-delay: 0.3s; }
+.animate-stagger-4 { animation-delay: 0.4s; }
+.animate-stagger-5 { animation-delay: 0.5s; }
+.animate-stagger-6 { animation-delay: 0.6s; }
 
 /* Custom scrollbar */
 ::-webkit-scrollbar {
@@ -125,50 +220,121 @@ html {
     background: linear-gradient(to bottom, #047857, #059669);
 }
 
-/* Hover effects for cards */
+/* Enhanced hover effects for cards */
 .service-card {
-    transition: all 0.3s ease;
+    transition: all var(--transition-normal) var(--ease-out-smooth);
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
 }
 
 .service-card:hover {
-    transform: translateY(-8px) scale(1.02);
-    box-shadow: 0 20px 40px rgba(5, 150, 105, 0.15);
+    transform: translate3d(0, -8px, 0) scale(1.02);
+    box-shadow: 0 20px 40px rgba(5, 150, 105, 0.2), 
+                0 0 0 1px rgba(5, 150, 105, 0.05);
 }
 
-/* Gallery hover effects */
+.service-card:active {
+    transform: translate3d(0, -4px, 0) scale(1.01);
+    transition: all var(--transition-fast) var(--ease-smooth);
+}
+
+/* Card depth effect */
+.service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    opacity: 0;
+    background: linear-gradient(135deg, rgba(5, 150, 105, 0.1), rgba(16, 185, 129, 0.05));
+    transition: opacity var(--transition-normal) var(--ease-smooth);
+    pointer-events: none;
+    z-index: -1;
+}
+
+.service-card:hover::before {
+    opacity: 1;
+}
+
+/* Enhanced gallery hover effects */
 .gallery-item {
-    transition: all 0.3s ease;
+    transition: all var(--transition-normal) var(--ease-out-smooth);
     overflow: hidden;
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+    position: relative;
 }
 
 .gallery-item:hover {
-    transform: scale(1.05);
+    transform: translate3d(0, -4px, 0) scale(1.03);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
 }
 
 .gallery-item img {
-    transition: transform 0.3s ease;
+    transition: transform var(--transition-slow) var(--ease-out-smooth);
+    will-change: transform;
+    transform: translate3d(0, 0, 0) scale(1);
 }
 
 .gallery-item:hover img {
-    transform: scale(1.1);
+    transform: translate3d(0, 0, 0) scale(1.08);
 }
 
-/* Gallery filter buttons */
+/* Gallery item overlay enhancement */
+.gallery-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    opacity: 0;
+    transition: opacity var(--transition-normal) var(--ease-smooth);
+    pointer-events: none;
+}
+
+.gallery-item:hover::after {
+    opacity: 1;
+}
+
+/* Enhanced gallery filter buttons */
 .gallery-filter {
     background: transparent;
     color: #6b7280;
     border: none;
     cursor: pointer;
+    transition: all var(--transition-normal) var(--ease-smooth);
+    position: relative;
+    overflow: hidden;
+    transform: translate3d(0, 0, 0);
+}
+
+.gallery-filter::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #059669, #10b981);
+    opacity: 0;
+    transition: opacity var(--transition-normal) var(--ease-smooth);
+    z-index: -1;
 }
 
 .gallery-filter.active {
     background: #059669;
     color: white;
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+}
+
+.gallery-filter.active::before {
+    opacity: 1;
 }
 
 .gallery-filter:hover:not(.active) {
     background: #f3f4f6;
     color: #374151;
+    transform: translate3d(0, -2px, 0);
+}
+
+.gallery-filter:active {
+    transform: translate3d(0, 0, 0) scale(0.98);
 }
 
 /* Before/After specific styles */
@@ -202,14 +368,49 @@ html {
     transform: scale(1.1);
 }
 
-/* Gallery modal styles */
+/* Enhanced gallery modal styles */
 #gallery-modal {
-    backdrop-filter: blur(4px);
+    backdrop-filter: blur(0px);
+    opacity: 0;
+    transition: opacity var(--transition-normal) var(--ease-smooth),
+                backdrop-filter var(--transition-normal) var(--ease-smooth);
+    will-change: opacity, backdrop-filter;
+}
+
+#gallery-modal:not(.hidden) {
+    backdrop-filter: blur(8px);
+    opacity: 1;
+    animation: modalFadeIn var(--transition-normal) var(--ease-smooth);
 }
 
 #gallery-modal .modal-content {
     max-height: 90vh;
     overflow-y: auto;
+    opacity: 0;
+    transform: translate3d(0, 50px, 0) scale(0.9);
+    transition: opacity var(--transition-normal) var(--ease-out-smooth),
+                transform var(--transition-normal) var(--ease-bounce);
+    will-change: opacity, transform;
+}
+
+#gallery-modal:not(.hidden) .modal-content {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    animation: modalContentSlide var(--transition-normal) var(--ease-bounce);
+}
+
+/* Smooth scrollbar for modal */
+#gallery-modal .modal-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+#gallery-modal .modal-content::-webkit-scrollbar-thumb {
+    background: rgba(5, 150, 105, 0.3);
+    border-radius: 3px;
+}
+
+#gallery-modal .modal-content::-webkit-scrollbar-thumb:hover {
+    background: rgba(5, 150, 105, 0.5);
 }
 
 /* Loading animation for gallery */
@@ -230,17 +431,49 @@ html {
     }
 }
 
-/* Form focus effects */
-.form-input:focus {
-    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.1);
-    border-color: #059669;
+/* Enhanced form focus effects */
+input, textarea, select {
+    transition: all var(--transition-normal) var(--ease-smooth);
+    transform: translate3d(0, 0, 0);
 }
 
-/* Button hover effects */
+input:focus, textarea:focus, select:focus {
+    box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.1),
+                0 4px 12px rgba(5, 150, 105, 0.15);
+    border-color: #059669;
+    transform: translate3d(0, -1px, 0);
+    outline: none;
+}
+
+input:invalid:not(:placeholder-shown),
+textarea:invalid:not(:placeholder-shown) {
+    border-color: #ef4444;
+    box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.1);
+}
+
+input:valid:not(:placeholder-shown),
+textarea:valid:not(:placeholder-shown) {
+    border-color: #10b981;
+}
+
+/* Form field error animation */
+@keyframes shake {
+    0%, 100% { transform: translate3d(0, 0, 0); }
+    10%, 30%, 50%, 70%, 90% { transform: translate3d(-5px, 0, 0); }
+    20%, 40%, 60%, 80% { transform: translate3d(5px, 0, 0); }
+}
+
+.field-error-shake {
+    animation: shake 0.5s var(--ease-smooth);
+}
+
+/* Enhanced button hover effects with ripple */
 .btn-primary {
     position: relative;
     overflow: hidden;
-    transition: all 0.3s ease;
+    transition: all var(--transition-normal) var(--ease-out-smooth);
+    transform: translate3d(0, 0, 0);
+    will-change: transform;
 }
 
 .btn-primary::before {
@@ -250,12 +483,65 @@ html {
     left: -100%;
     width: 100%;
     height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-    transition: left 0.5s;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left var(--transition-slow) var(--ease-smooth);
 }
 
 .btn-primary:hover::before {
     left: 100%;
+}
+
+.btn-primary:hover {
+    transform: translate3d(0, -2px, 0);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.btn-primary:active {
+    transform: translate3d(0, 0, 0) scale(0.98);
+    transition: all var(--transition-fast) var(--ease-smooth);
+}
+
+/* Ripple effect for buttons */
+.btn-primary::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transform: translate3d(-50%, -50%, 0) scale(0);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.btn-primary:active::after {
+    animation: ripple 0.6s var(--ease-out-smooth);
+}
+
+/* Enhanced pulse glow */
+.pulse-glow {
+    animation: pulseGlow 2s var(--ease-smooth) infinite;
+    will-change: box-shadow;
+}
+
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.3),
+                    0 0 40px rgba(255, 255, 255, 0.2);
+    }
+    50% {
+        box-shadow: 0 0 30px rgba(255, 255, 255, 0.6),
+                    0 0 60px rgba(255, 255, 255, 0.4);
+    }
+}
+
+.hover-glow:hover {
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3),
+                0 0 40px rgba(255, 255, 255, 0.2);
+    transform: translate3d(0, -1px, 0);
 }
 
 /* Loading animation for form submission */
@@ -283,20 +569,39 @@ html {
     100% { transform: rotate(360deg); }
 }
 
-/* Success message animation */
+/* Enhanced success message animation */
 .success-message {
-    animation: slideInDown 0.5s ease-out;
+    animation: slideInDown var(--transition-normal) var(--ease-bounce);
+    will-change: opacity, transform;
 }
 
 @keyframes slideInDown {
     from {
         opacity: 0;
-        transform: translateY(-20px);
+        transform: translate3d(0, -20px, 0) scale(0.95);
     }
     to {
         opacity: 1;
-        transform: translateY(0);
+        transform: translate3d(0, 0, 0) scale(1);
     }
+}
+
+/* Notification enhancements */
+.success-message {
+    box-shadow: 0 10px 30px rgba(5, 150, 105, 0.3),
+                0 0 0 1px rgba(5, 150, 105, 0.1);
+    backdrop-filter: blur(8px);
+}
+
+.success-message::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(to bottom, #10b981, #059669);
+    border-radius: 0 4px 4px 0;
 }
 
 /* Mobile responsiveness improvements */
@@ -359,66 +664,89 @@ html {
     }
 }
 
-/* New Hero Section Styles */
-:root {
-    --primary-dark: #14532d;
-}
 
-/* Parallax background */
+/* Enhanced parallax background */
 .parallax-bg {
     background-attachment: fixed;
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
     min-height: 100vh;
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
 }
 
-/* Reveal animations */
+@media (prefers-reduced-motion: no-preference) {
+    .parallax-bg {
+        background-attachment: fixed;
+    }
+}
+
+/* Enhanced reveal animations */
 .reveal {
     opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.8s ease-out;
+    transform: translate3d(0, 30px, 0);
+    transition: opacity var(--transition-slower) var(--ease-out-smooth),
+                transform var(--transition-slower) var(--ease-out-smooth);
+    will-change: opacity, transform;
 }
 
 .reveal.show {
     opacity: 1;
-    transform: translateY(0);
+    transform: translate3d(0, 0, 0);
 }
 
 .reveal[data-reveal="left"] {
-    transform: translateX(-50px);
+    transform: translate3d(-50px, 0, 0);
 }
 
 .reveal[data-reveal="left"].show {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
 }
 
 .reveal[data-reveal="right"] {
-    transform: translateX(50px);
+    transform: translate3d(50px, 0, 0);
 }
 
 .reveal[data-reveal="right"].show {
-    transform: translateX(0);
+    transform: translate3d(0, 0, 0);
 }
 
-/* Float animation for decorative elements */
+.reveal[data-reveal="up"] {
+    transform: translate3d(0, 50px, 0);
+}
+
+.reveal[data-reveal="up"].show {
+    transform: translate3d(0, 0, 0);
+}
+
+.reveal[data-reveal="scale"] {
+    transform: translate3d(0, 0, 0) scale(0.9);
+}
+
+.reveal[data-reveal="scale"].show {
+    transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Enhanced float animation for decorative elements */
 @keyframes floatAnimation {
     0%, 100% {
-        transform: translateY(0px) rotate(0deg);
+        transform: translate3d(0, 0, 0) rotate(0deg);
     }
     25% {
-        transform: translateY(-10px) rotate(90deg);
+        transform: translate3d(0, -10px, 0) rotate(90deg);
     }
     50% {
-        transform: translateY(-20px) rotate(180deg);
+        transform: translate3d(0, -20px, 0) rotate(180deg);
     }
     75% {
-        transform: translateY(-10px) rotate(270deg);
+        transform: translate3d(0, -10px, 0) rotate(270deg);
     }
 }
 
 .float-animation {
-    animation: floatAnimation 6s ease-in-out infinite;
+    animation: floatAnimation 6s var(--ease-smooth) infinite;
+    will-change: transform;
 }
 
 /* Gradient text effect */
@@ -429,52 +757,66 @@ html {
     background-clip: text;
 }
 
-/* Button styles */
-.btn-primary {
+/* Navigation bar smooth transitions */
+nav {
+    transition: background-color var(--transition-normal) var(--ease-smooth),
+                backdrop-filter var(--transition-normal) var(--ease-smooth),
+                box-shadow var(--transition-normal) var(--ease-smooth);
+    will-change: background-color, backdrop-filter;
+}
+
+nav.scrolled {
+    background-color: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+/* Navigation links smooth hover */
+nav a {
     position: relative;
-    overflow: hidden;
-    transition: all 0.3s ease;
+    transition: color var(--transition-normal) var(--ease-smooth);
 }
 
-.btn-primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+nav a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #059669, #10b981);
+    transition: width var(--transition-normal) var(--ease-smooth),
+                left var(--transition-normal) var(--ease-smooth);
+    transform: translate3d(0, 0, 0);
 }
 
-.pulse-glow {
-    animation: pulseGlow 2s ease-in-out infinite;
+nav a:hover::after {
+    width: 80%;
+    left: 10%;
 }
 
-@keyframes pulseGlow {
-    0%, 100% {
-        box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
-    }
-    50% {
-        box-shadow: 0 0 30px rgba(255, 255, 255, 0.6);
-    }
-}
 
-.hover-glow:hover {
-    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
-    transform: translateY(-1px);
-}
-
-/* Image effects */
+/* Enhanced image effects */
 .hover-lift {
-    transition: all 0.3s ease;
+    transition: all var(--transition-normal) var(--ease-out-smooth);
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
 }
 
 .hover-lift:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+    transform: translate3d(0, -8px, 0);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
 }
 
 .image-zoom {
-    transition: transform 0.3s ease;
+    transition: transform var(--transition-slow) var(--ease-out-smooth);
+    will-change: transform;
+    transform: translate3d(0, 0, 0) scale(1);
 }
 
 .hover-lift:hover .image-zoom {
-    transform: scale(1.05);
+    transform: translate3d(0, 0, 0) scale(1.05);
 }
 
 /* Responsive adjustments */

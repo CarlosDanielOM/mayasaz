@@ -1,7 +1,7 @@
 // MayasAZ Landing Page JavaScript
 document.addEventListener('DOMContentLoaded', function() {
     
-    // Mobile menu toggle
+    // Mobile menu toggle with smooth animation
     const mobileMenuButton = document.getElementById('mobile-menu-button');
     const mobileMenu = document.getElementById('mobile-menu');
     
@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
     
-    // Smooth scrolling for navigation links
+    // Smooth scrolling for navigation links with requestAnimationFrame
     const navLinks = document.querySelectorAll('a[href^="#"]');
     navLinks.forEach(link => {
         link.addEventListener('click', function(e) {
@@ -27,9 +27,13 @@ document.addEventListener('DOMContentLoaded', function() {
             
             if (targetSection) {
                 const offsetTop = targetSection.offsetTop - 80; // Account for fixed navbar
-                window.scrollTo({
-                    top: offsetTop,
-                    behavior: 'smooth'
+                
+                // Use requestAnimationFrame for smoother scrolling
+                requestAnimationFrame(() => {
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
                 });
                 
                 // Close mobile menu if open
@@ -42,15 +46,29 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     
-    // Navbar background change on scroll
+    // Enhanced navbar background change on scroll with requestAnimationFrame
     const navbar = document.querySelector('nav');
-    window.addEventListener('scroll', function() {
+    let lastScrollY = window.scrollY;
+    let ticking = false;
+    
+    function updateNavbar() {
         if (window.scrollY > 50) {
-            navbar.classList.add('bg-white');
+            navbar.classList.add('scrolled');
             navbar.classList.remove('bg-white/90');
+            navbar.classList.add('bg-white');
         } else {
+            navbar.classList.remove('scrolled');
             navbar.classList.add('bg-white/90');
             navbar.classList.remove('bg-white');
+        }
+        lastScrollY = window.scrollY;
+        ticking = false;
+    }
+    
+    window.addEventListener('scroll', function() {
+        if (!ticking) {
+            requestAnimationFrame(updateNavbar);
+            ticking = true;
         }
     });
     
@@ -88,10 +106,12 @@ document.addEventListener('DOMContentLoaded', function() {
         }, 2000);
     }
     
-    // Success message display
+    // Enhanced success message display with smooth animation
     function showSuccessMessage() {
         const successMessage = document.createElement('div');
         successMessage.className = 'fixed top-20 right-4 bg-green-600 text-white px-6 py-4 rounded-lg shadow-lg z-50 success-message';
+        successMessage.style.opacity = '0';
+        successMessage.style.transform = 'translateY(-20px) scale(0.95)';
         successMessage.innerHTML = `
             <div class="flex items-center">
                 <i class="fas fa-check-circle mr-3 text-xl"></i>
@@ -104,13 +124,25 @@ document.addEventListener('DOMContentLoaded', function() {
         
         document.body.appendChild(successMessage);
         
-        // Remove message after 5 seconds
+        // Smooth fade-in animation
+        requestAnimationFrame(() => {
+            successMessage.style.transition = 'opacity 0.3s ease-out, transform 0.3s ease-out';
+            successMessage.style.opacity = '1';
+            successMessage.style.transform = 'translateY(0) scale(1)';
+        });
+        
+        // Remove message after 5 seconds with smooth fade-out
         setTimeout(() => {
-            successMessage.remove();
+            successMessage.style.transition = 'opacity 0.3s ease-out, transform 0.3s ease-out';
+            successMessage.style.opacity = '0';
+            successMessage.style.transform = 'translateY(-20px) scale(0.95)';
+            setTimeout(() => {
+                successMessage.remove();
+            }, 300);
         }, 5000);
     }
     
-    // Intersection Observer for animations
+    // Enhanced Intersection Observer for animations with better performance
     const observerOptions = {
         threshold: 0.1,
         rootMargin: '0px 0px -50px 0px'
@@ -119,22 +151,47 @@ document.addEventListener('DOMContentLoaded', function() {
     const observer = new IntersectionObserver(function(entries) {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                // Handle new reveal animations
-                if (entry.target.classList.contains('reveal')) {
-                    entry.target.classList.add('show');
-                } else {
-                    // Handle legacy animations
-                    entry.target.classList.add('animate-fade-in-up');
-                }
+                requestAnimationFrame(() => {
+                    // Handle new reveal animations
+                    if (entry.target.classList.contains('reveal')) {
+                        entry.target.classList.add('show');
+                    } else {
+                        // Handle legacy animations
+                        entry.target.classList.add('animate-fade-in-up');
+                    }
+                });
             }
         });
     }, observerOptions);
     
-    // Observe elements for animation
+    // Observe elements for animation with staggered delays
     const animateElements = document.querySelectorAll('.service-card, .gallery-item, .team-member, .reveal');
-    animateElements.forEach(el => {
+    animateElements.forEach((el, index) => {
+        // Add stagger delay classes
+        if (index < 6) {
+            el.classList.add(`animate-stagger-${index + 1}`);
+        }
         observer.observe(el);
     });
+    
+    // Enhanced reveal animations for sections
+    const sections = document.querySelectorAll('section');
+    const sectionObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                requestAnimationFrame(() => {
+                    const reveals = entry.target.querySelectorAll('.reveal');
+                    reveals.forEach((reveal, index) => {
+                        setTimeout(() => {
+                            reveal.classList.add('show');
+                        }, index * 100);
+                    });
+                });
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
+    
+    sections.forEach(section => sectionObserver.observe(section));
     
     // Dynamic Gallery System
     let currentGalleryData = [];
@@ -330,17 +387,23 @@ document.addEventListener('DOMContentLoaded', function() {
             galleryGrid.innerHTML = '';
         }
         
-        items.forEach(item => {
+        items.forEach((item, index) => {
             const galleryItem = createGalleryItem(item);
             galleryGrid.appendChild(galleryItem);
-        });
-        
-        // Add animation to new items
-        const newItems = galleryGrid.querySelectorAll('.gallery-item:not(.animated)');
-        newItems.forEach((item, index) => {
-            setTimeout(() => {
-                item.classList.add('animate-fade-in-up', 'animated');
-            }, index * 100);
+            
+            // Staggered animation for new items
+            requestAnimationFrame(() => {
+                setTimeout(() => {
+                    galleryItem.style.opacity = '0';
+                    galleryItem.style.transform = 'translateY(20px)';
+                    galleryItem.style.transition = 'opacity 0.5s ease-out, transform 0.5s ease-out';
+                    
+                    requestAnimationFrame(() => {
+                        galleryItem.style.opacity = '1';
+                        galleryItem.style.transform = 'translateY(0)';
+                    });
+                }, index * 100);
+            });
         });
     }
     
@@ -521,12 +584,41 @@ document.addEventListener('DOMContentLoaded', function() {
         modalContent.innerHTML = content;
         modal.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
+        
+        // Smooth modal animation
+        requestAnimationFrame(() => {
+            const contentDiv = modalContent.querySelector('div');
+            if (contentDiv) {
+                contentDiv.style.opacity = '0';
+                contentDiv.style.transform = 'translateY(20px)';
+                contentDiv.style.transition = 'opacity 0.3s ease-out, transform 0.3s ease-out';
+                
+                requestAnimationFrame(() => {
+                    contentDiv.style.opacity = '1';
+                    contentDiv.style.transform = 'translateY(0)';
+                });
+            }
+        });
     }
     
     function closeGalleryModal() {
         const modal = document.getElementById('gallery-modal');
-        modal.classList.add('hidden');
-        document.body.style.overflow = 'auto';
+        const modalContent = document.getElementById('modal-content');
+        
+        // Smooth fade-out animation
+        if (modalContent) {
+            const contentDiv = modalContent.querySelector('div');
+            if (contentDiv) {
+                contentDiv.style.transition = 'opacity 0.2s ease-out, transform 0.2s ease-out';
+                contentDiv.style.opacity = '0';
+                contentDiv.style.transform = 'translateY(20px)';
+            }
+        }
+        
+        setTimeout(() => {
+            modal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }, 200);
     }
     
     function updateLoadMoreButton(totalItems) {
@@ -592,26 +684,46 @@ document.addEventListener('DOMContentLoaded', function() {
         return isValid;
     }
     
+    // Enhanced form validation with smooth error transitions
     function showFieldError(field, message) {
         clearFieldError(field);
         
-        field.classList.add('border-red-500');
+        field.classList.add('border-red-500', 'field-error-shake');
         field.classList.remove('border-gray-300');
         
         const errorDiv = document.createElement('div');
         errorDiv.className = 'text-red-500 text-sm mt-1 field-error';
+        errorDiv.style.opacity = '0';
+        errorDiv.style.transform = 'translateY(-10px)';
         errorDiv.textContent = message;
         
         field.parentNode.appendChild(errorDiv);
+        
+        // Smooth fade-in animation
+        requestAnimationFrame(() => {
+            errorDiv.style.transition = 'opacity 0.3s ease-out, transform 0.3s ease-out';
+            errorDiv.style.opacity = '1';
+            errorDiv.style.transform = 'translateY(0)';
+        });
+        
+        // Remove shake animation after it completes
+        setTimeout(() => {
+            field.classList.remove('field-error-shake');
+        }, 500);
     }
     
     function clearFieldError(field) {
-        field.classList.remove('border-red-500');
+        field.classList.remove('border-red-500', 'field-error-shake');
         field.classList.add('border-gray-300');
         
         const existingError = field.parentNode.querySelector('.field-error');
         if (existingError) {
-            existingError.remove();
+            existingError.style.transition = 'opacity 0.2s ease-out, transform 0.2s ease-out';
+            existingError.style.opacity = '0';
+            existingError.style.transform = 'translateY(-10px)';
+            setTimeout(() => {
+                existingError.remove();
+            }, 200);
         }
     }
     
@@ -633,16 +745,9 @@ document.addEventListener('DOMContentLoaded', function() {
         updateCounter();
     }
     
-    // Parallax effect for hero section
-    window.addEventListener('scroll', function() {
-        const scrolled = window.pageYOffset;
-        const parallaxElements = document.querySelectorAll('.animate-float, .animate-float-delayed');
-        
-        parallaxElements.forEach(element => {
-            const speed = 0.5;
-            element.style.transform = `translateY(${scrolled * speed}px)`;
-        });
-    });
+    // Removed parallax transform effect to prevent unwanted hero section movement
+    // The CSS background-attachment: fixed on .parallax-bg provides natural parallax
+    // Floating decorative elements use CSS animations instead
     
     // Service card hover effects
     const serviceCards = document.querySelectorAll('.service-card');
@@ -710,7 +815,8 @@ document.addEventListener('DOMContentLoaded', function() {
         document.body.classList.remove('keyboard-navigation');
     });
     
-    // Performance optimization: Debounce scroll events
+    // Remove duplicate debounced scroll handler - use the optimized one above
+    // Debounce function for performance optimization
     function debounce(func, wait) {
         let timeout;
         return function executedFunction(...args) {
@@ -722,23 +828,6 @@ document.addEventListener('DOMContentLoaded', function() {
             timeout = setTimeout(later, wait);
         };
     }
-    
-    // Apply debouncing to scroll events
-    const debouncedScrollHandler = debounce(function() {
-        // Scroll-based animations and effects
-        const scrolled = window.pageYOffset;
-        const navbar = document.querySelector('nav');
-        
-        if (scrolled > 50) {
-            navbar.classList.add('bg-white');
-            navbar.classList.remove('bg-white/90');
-        } else {
-            navbar.classList.add('bg-white/90');
-            navbar.classList.remove('bg-white');
-        }
-    }, 10);
-    
-    window.addEventListener('scroll', debouncedScrollHandler);
     
     console.log('MayasAZ Landing Page loaded successfully!');
 });

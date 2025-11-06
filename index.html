@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/styles.css">
 </head>
-<body class="font-poppins bg-gradient-to-br from-green-50 to-emerald-100">
+<body class="font-poppins bg-gradient-to-br from-green-50 to-emerald-100" style="scroll-behavior: smooth;">
     <!-- Navigation -->
     <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md shadow-lg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -22,11 +22,11 @@
                 </div>
                 <div class="hidden md:block">
                     <div class="ml-10 flex items-baseline space-x-8">
-                        <a href="#hero" class="text-gray-700 hover:text-green-600 px-3 py-2 text-sm font-medium transition-colors">Home</a>
-                        <a href="#services" class="text-gray-700 hover:text-green-600 px-3 py-2 text-sm font-medium transition-colors">Services</a>
-                        <a href="#gallery" class="text-gray-700 hover:text-green-600 px-3 py-2 text-sm font-medium transition-colors">Gallery</a>
-                        <a href="#team" class="text-gray-700 hover:text-green-600 px-3 py-2 text-sm font-medium transition-colors">Team</a>
-                        <a href="#contact" class="bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-green-700 transition-colors">Get Quote</a>
+                        <a href="#hero" class="text-gray-700 hover:text-green-600 px-3 py-2 text-sm font-medium transition-all duration-300 ease-out">Home</a>
+                        <a href="#services" class="text-gray-700 hover:text-green-600 px-3 py-2 text-sm font-medium transition-all duration-300 ease-out">Services</a>
+                        <a href="#gallery" class="text-gray-700 hover:text-green-600 px-3 py-2 text-sm font-medium transition-all duration-300 ease-out">Gallery</a>
+                        <a href="#team" class="text-gray-700 hover:text-green-600 px-3 py-2 text-sm font-medium transition-all duration-300 ease-out">Team</a>
+                        <a href="#contact" class="bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-green-700 transition-all duration-300 ease-out transform hover:scale-105">Get Quote</a>
                     </div>
                 </div>
                 <div class="md:hidden">
@@ -90,7 +90,7 @@
             </div>
             
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                <div class="service-card bg-gradient-to-br from-green-50 to-emerald-50 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 relative">
                     <div class="text-center">
                         <div class="bg-green-600 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
                             <i class="fas fa-seedling text-white text-xl"></i>
@@ -104,7 +104,7 @@
                     </div>
                 </div>
                 
-                <div class="bg-gradient-to-br from-emerald-50 to-green-50 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                <div class="service-card bg-gradient-to-br from-emerald-50 to-green-50 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 relative">
                     <div class="text-center">
                         <div class="bg-emerald-600 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
                             <i class="fas fa-tree text-white text-xl"></i>
@@ -118,7 +118,7 @@
                     </div>
                 </div>
                 
-                <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                <div class="service-card bg-gradient-to-br from-green-50 to-emerald-50 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 relative">
                     <div class="text-center">
                         <div class="bg-green-600 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
                             <i class="fas fa-tint text-white text-xl"></i>
@@ -132,7 +132,7 @@
                     </div>
                 </div>
                 
-                <div class="bg-gradient-to-br from-emerald-50 to-green-50 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2">
+                <div class="service-card bg-gradient-to-br from-emerald-50 to-green-50 p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 relative">
                     <div class="text-center">
                         <div class="bg-emerald-600 w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4">
                             <i class="fas fa-mountain text-white text-xl"></i>
@@ -189,7 +189,7 @@
             
             <!-- Load More Button -->
             <div class="text-center mt-12">
-                <button id="load-more-gallery" class="bg-green-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-green-700 transition-all duration-300 transform hover:scale-105 shadow-lg hidden">
+                <button id="load-more-gallery" class="btn-primary bg-green-600 text-white px-8 py-3 rounded-lg font-semibold hover:bg-green-700 transition-all duration-300 transform hover:scale-105 shadow-lg hidden">
                     <i class="fas fa-plus mr-2"></i>
                     Load More Projects
                 </button>
@@ -289,22 +289,22 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div>
                                 <label for="firstName" class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
-                                <input type="text" id="firstName" name="firstName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300">
+                                <input type="text" id="firstName" name="firstName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300 ease-out">
                             </div>
                             <div>
                                 <label for="lastName" class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
-                                <input type="text" id="lastName" name="lastName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300">
+                                <input type="text" id="lastName" name="lastName" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300 ease-out">
                             </div>
                         </div>
                         
                         <div>
                             <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
-                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300">
+                            <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300 ease-out">
                         </div>
                         
                         <div>
                             <label for="phone" class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
-                            <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300">
+                            <input type="tel" id="phone" name="phone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300 ease-out">
                         </div>
                         
                         <!-- <div>
@@ -362,10 +362,10 @@
                         
                         <div>
                             <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Project Description</label>
-                            <textarea id="message" name="message" rows="4" placeholder="Tell us about your vision for your outdoor space..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300"></textarea>
+                            <textarea id="message" name="message" rows="4" placeholder="Tell us about your vision for your outdoor space..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all duration-300 ease-out"></textarea>
                         </div>
                         
-                        <button type="submit" class="w-full bg-green-600 text-white py-4 px-6 rounded-lg text-lg font-semibold hover:bg-green-700 transform hover:scale-105 transition-all duration-300 shadow-lg">
+                        <button type="submit" class="btn-primary w-full bg-green-600 text-white py-4 px-6 rounded-lg text-lg font-semibold hover:bg-green-700 transform hover:scale-105 transition-all duration-300 shadow-lg">
                             <i class="fas fa-paper-plane mr-2"></i>
                             Send Quote Request
                         </button>
