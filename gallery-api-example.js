@@ -27,6 +27,7 @@ const galleryItems = [
         title: 'Garden Installation Process',
         description: 'Time-lapse video showing our sustainable garden installation process',
         videoUrl: 'https://www.youtube.com/embed/VIDEO_ID',
+        platform: 'youtube',
         thumbnail: '/uploads/gallery/video-thumbnail.jpg',
         category: 'videos',
         date: '2024-01-10',
@@ -68,6 +69,7 @@ const galleryItems = [
         title: 'Irrigation System Installation',
         description: 'Smart irrigation system setup with water conservation features',
         videoUrl: 'https://www.youtube.com/embed/VIDEO_ID_2',
+        platform: 'youtube',
         thumbnail: '/uploads/gallery/irrigation-video.jpg',
         category: 'videos',
         date: '2024-01-03',
@@ -88,6 +90,51 @@ const galleryItems = [
         clientLocation: 'Gilbert, AZ',
         projectDuration: '1 week',
         services: ['hardscaping']
+    },
+    {
+        id: 7,
+        type: 'video',
+        title: 'Instagram Reel - Project Showcase',
+        description: 'Instagram reel showcasing one of our recent projects',
+        videoUrl: 'https://www.instagram.com/reel/EXAMPLE_REEL_ID/',
+        platform: 'instagram',
+        thumbnail: '/uploads/gallery/instagram-thumbnail.jpg',
+        category: 'videos',
+        date: '2024-01-02',
+        tags: ['social-media', 'showcase', 'project'],
+        clientLocation: 'Phoenix, AZ',
+        projectDuration: '2 weeks',
+        services: ['garden-design']
+    },
+    {
+        id: 8,
+        type: 'video',
+        title: 'Facebook Video - Client Testimonial',
+        description: 'Facebook video post featuring client testimonial',
+        videoUrl: 'https://www.facebook.com/watch/?v=EXAMPLE_VIDEO_ID',
+        platform: 'facebook',
+        thumbnail: '/uploads/gallery/facebook-thumbnail.jpg',
+        category: 'videos',
+        date: '2024-01-04',
+        tags: ['testimonial', 'client-feedback', 'social-media'],
+        clientLocation: 'Scottsdale, AZ',
+        projectDuration: '3 weeks',
+        services: ['garden-design', 'maintenance']
+    },
+    {
+        id: 9,
+        type: 'video',
+        title: 'Twitter Video - Quick Tips',
+        description: 'Twitter/X post with quick landscaping tips',
+        videoUrl: 'https://twitter.com/username/status/EXAMPLE_TWEET_ID',
+        platform: 'twitter',
+        thumbnail: '/uploads/gallery/twitter-thumbnail.jpg',
+        category: 'videos',
+        date: '2024-01-06',
+        tags: ['tips', 'education', 'social-media'],
+        clientLocation: 'Tempe, AZ',
+        projectDuration: 'N/A',
+        services: ['garden-design']
     }
 ];
 
@@ -220,7 +267,10 @@ router.post('/gallery', async (req, res) => {
             afterImage: req.files?.afterImage?.[0]?.path || null,
             imageUrl: req.files?.imageUrl?.[0]?.path || null,
             thumbnail: req.files?.thumbnail?.[0]?.path || null,
-            videoUrl: req.body.videoUrl || null
+            videoUrl: req.body.videoUrl || null,
+            platform: req.body.platform || null // Optional: 'youtube', 'instagram', 'facebook', 'twitter'. Auto-detected from URL if not provided.
+            // Note: If thumbnail is not provided, the frontend will automatically fetch it using the platform's oEmbed API
+            // For server-side thumbnail fetching, you can use the same approach as the frontend fetchVideoThumbnail function
         };
 
         galleryItems.unshift(newItem); // Add to beginning for newest first

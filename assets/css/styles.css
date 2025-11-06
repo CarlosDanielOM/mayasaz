@@ -418,6 +418,86 @@ html {
     grid-column: 1 / -1;
 }
 
+/* Fix spacing issues for thumbnails and video embeds */
+.aspect-w-16, .aspect-h-12, .aspect-video {
+    position: relative;
+}
+
+.aspect-w-16 > *, .aspect-h-12 > *, .aspect-video > * {
+    position: absolute;
+    inset: 0;
+}
+
+/* Ensure gallery items fill containers completely */
+.gallery-item .aspect-w-16 {
+    width: 100%;
+    padding: 0;
+}
+
+.gallery-item .aspect-w-16::before {
+    content: '';
+    display: block;
+    padding-bottom: 75%; /* 12/16 = 0.75 */
+}
+
+/* Fix embed container spacing */
+#embed-container {
+    position: relative;
+    padding: 0;
+    margin: 0;
+}
+
+#embed-container > * {
+    position: absolute;
+    inset: 0;
+}
+
+/* Ensure modal content video embed spans edge-to-edge */
+#modal-content {
+    padding: 1.5rem;
+}
+
+#modal-content > div:has(#embed-container) {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+#modal-content > div:has(#embed-container) > h2,
+#modal-content > div:has(#embed-container) > p {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+#modal-content > div:has(#embed-container) > div:has(.text-sm) {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+#modal-content > div:has(#embed-container) #embed-container {
+    margin-left: 0;
+    margin-right: 0;
+    width: 100%;
+    border-radius: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    #modal-content {
+        padding: 1rem;
+    }
+    
+    #modal-content > div:has(#embed-container) > h2,
+    #modal-content > div:has(#embed-container) > p {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+    
+    #modal-content > div:has(#embed-container) > div:has(.text-sm) {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
 /* Responsive gallery improvements */
 @media (max-width: 768px) {
     .gallery-filter {
